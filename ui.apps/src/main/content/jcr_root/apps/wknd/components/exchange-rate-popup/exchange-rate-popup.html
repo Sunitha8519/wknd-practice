@@ -1,0 +1,21 @@
+<sly data-sly-use.model="com.wknd.models.ExchangeRatePopupModel"></sly>
+
+<div>
+
+<h2>Exchange Popup</h2>
+
+<p>Variant: ${model.variant}</p>
+
+<div>
+    ${model.exchangeRateText @ context='html'}
+</div>
+
+<div>
+    ${model.popupContent}
+</div>
+
+<a href="${model.defaultLinkUrl}" target="${model.target}">
+    ${model.ctaText}
+</a>
+
+</div>

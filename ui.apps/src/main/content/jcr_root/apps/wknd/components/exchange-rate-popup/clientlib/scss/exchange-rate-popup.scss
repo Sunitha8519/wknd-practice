@@ -1,0 +1,142 @@
+@use '../../site/scss/abstract/' as *;
+
+.exchange-rate-popup {
+  .exchange-rate-popup-container {
+    display: none;
+
+    &.show-popup {
+      display: flex;
+      position: fixed;
+      width: rem(351);
+      height: rem(177);
+      z-index: 9999;
+      bottom: 1rem;
+      right: 2rem;
+      padding: rem(20) rem(32);
+      border-radius: rem(32);
+      overflow: visible;
+      background: #F07D20;
+      box-shadow: 0 1px 18px 0 rgba(57, 57, 57, 0.75);
+
+      &::before {
+        // background: url("../../../../../");
+        background-position: 50%;
+        background-size: cover;
+        height: 100%;
+        left: 0;
+        top: 0;
+        width: 100%;
+        z-index: 0;
+      }
+
+      .exchange-rate-popup-content {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        .exchange-rate-popup-close {
+          position: absolute;
+          top: -1.5rem;
+          display: flex;
+          right: -2rem;
+          border-radius: 50%;
+          background: var(--cultured-grey);
+          border: none;
+          padding: rem(4);
+          cursor: pointer;
+
+          @include media('<=tablet-xs') {
+            top: -2.2rem;
+            right: -1.8rem;
+          }
+
+          &::after {
+            content: '';
+            background: url($close-orange);
+            width: rem(24);
+            height: rem(24);
+            background-size: rem(24);
+            display: block;
+          }
+
+          &:hover {
+            &::after {
+              content: '';
+              background: url($close);
+              width: rem(24);
+              height: rem(24);
+              background-size: rem(24);
+            }
+          }
+        }
+      }
+
+      .exchange-rate-popup-content-wrapper {
+        .exchange-rate-popup-heading {
+          @include medium-16;
+          color: var(--white);
+
+          @include media('<=tablet-xs') {
+            @include semibold-14;
+          }
+        }
+
+        .exchange-rate-popup-description {
+          margin-top: 0.5rem;
+          @include semi-bold-12;
+          color: var(--white);
+        }
+
+        .button-btn {
+          @include semibold-14;
+          margin-top: rem(24);
+          width: 100%;
+          padding: rem(10) rem(14);
+          box-shadow: get-color('radio-btn-shadow');
+          height: rem(40);
+          position: absolute;
+          bottom: 0;
+          color: var(--pumpkin);
+
+          @include media('<=tablet-xs') {
+            @include semi-bold-12;
+            padding: rem(8) rem(14);
+          }
+
+          &.white-background {
+            background: get-color('white');
+            color: get-color('pumpkin');
+
+            @include media('<tablet-xs') {
+              height: rem(45);
+            }
+
+            &:hover {
+              background: get-color('light-grey');
+            }
+          }
+        }
+      }
+    }
+
+    .exchange-rate-popup-content-wrapper {
+      &.static-fallback {
+        display: none;
+      }
+    }
+
+    .exchange-rate-error-text {
+      @include medium-16;
+      color: var(--white);
+    }
+
+    @include media('<=tablet-xs') {
+      width: 90vw;
+      left: 0;
+      right: 0;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem;
+    }
+  }
+}
